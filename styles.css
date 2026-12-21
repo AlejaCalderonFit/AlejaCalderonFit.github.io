@@ -67,7 +67,8 @@
 
   /* Hero */
   /* Hero a ancho completo con la foto de Aleja de fondo y el texto por delante */
-  .hero{padding:0;min-height:clamp(520px,72vh,640px);display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(251,250,247,.94) 0%,rgba(251,250,247,.82) 36%,rgba(251,250,247,.28) 64%,rgba(251,250,247,0) 82%),url("assets/images/hero-aleja.svg");background-size:cover;background-position:center,68% 30%;background-repeat:no-repeat}
+  /* Velo solo tras el texto de la izquierda: se desvanece antes del rostro, a la derecha */
+  .hero{padding:0;min-height:clamp(520px,72vh,640px);display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(251,250,247,.95) 0%,rgba(251,250,247,.87) 30%,rgba(251,250,247,.42) 48%,rgba(251,250,247,.08) 62%,rgba(251,250,247,0) 72%),url("assets/images/hero-aleja.svg");background-size:cover;background-position:center,68% 30%;background-repeat:no-repeat}
   .hero-inner{width:100%}
   .hero-content{max-width:620px;padding:64px 0}
   .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.2vw,58px);line-height:1.12;font-weight:600;margin-bottom:10px}
@@ -139,10 +140,13 @@
     .site-header .wordmark{font-size:36px}
     .site-header.scrolled .header-inner{height:58px}
     .site-header.scrolled .wordmark{font-size:29px}
-    .hero{min-height:clamp(460px,78svh,540px);align-items:flex-start;background-image:linear-gradient(180deg,rgba(251,250,247,.94) 0%,rgba(251,250,247,.78) 42%,rgba(251,250,247,.12) 78%),url("assets/images/hero-aleja.svg");background-position:center,76% 30%}
-    .hero-content{max-width:520px;padding:40px 0}
-    .hero-tagline{font-size:clamp(25px,7vw,32px);margin-bottom:18px}
-    .hero .lead{font-size:15.5px;margin-bottom:26px}
+    /* Móvil: rostro libre y nítido arriba; texto abajo con velo desde abajo que se desvanece antes de la cara */
+    .hero{min-height:clamp(640px,86svh,740px);align-items:flex-end;background-image:linear-gradient(0deg,rgba(251,250,247,.97) 0%,rgba(251,250,247,.93) 32%,rgba(251,250,247,.55) 50%,rgba(251,250,247,0) 66%),url("assets/images/hero-aleja.svg");background-position:center,78% 0%}
+    .hero-content{max-width:520px;padding:0 0 48px}
+    .hero h1{font-size:clamp(32px,9vw,38px);margin-bottom:8px}
+    .hero-tagline{font-size:clamp(23px,6.4vw,28px);margin-bottom:16px}
+    .hero .lead{font-size:15px;margin-bottom:24px}
+    .hero .btn{padding:12px 24px;font-size:15px}
     section{padding:52px 0}
     .pilares{grid-template-columns:1fr}
     .instagram,.sobre{grid-template-columns:1fr;gap:36px}
