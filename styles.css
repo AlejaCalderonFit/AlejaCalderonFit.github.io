@@ -51,9 +51,9 @@
   .drawer-socials svg{width:24px;height:24px;fill:currentColor}
   /* Firma al fondo del panel: se escribe medio segundo después de abrir */
   .drawer-signature{margin-top:auto;align-self:center;width:max-content;max-width:100%;text-align:center;padding:0 2px 6px;font-family:"Comforter Brush",cursive;font-size:clamp(44px,13vw,52px);line-height:1.15;color:#B99B78;white-space:nowrap;clip-path:inset(-25% 100% -25% 0)}
-  .drawer-signature.writing{animation:drawer-signature-write 3s cubic-bezier(.4,.02,.3,1) .5s both}
-  /* Ritmo de firma a mano: trazo continuo con una leve pausa entre «Aleja» y «Calderón» */
-  @keyframes drawer-signature-write{0%{clip-path:inset(-25% 100% -25% 0)}38%{clip-path:inset(-25% 62% -25% 0)}47%{clip-path:inset(-25% 58% -25% 0)}100%{clip-path:inset(-25% -5% -25% 0)}}
+  .drawer-signature.writing{animation:drawer-signature-write 3s cubic-bezier(.42,0,.58,1) .5s both}
+  /* Ritmo de firma a mano: trazo fluido y continuo, sin pausa entre «Aleja» y «Calderón» */
+  @keyframes drawer-signature-write{0%{clip-path:inset(-25% 100% -25% 0)}100%{clip-path:inset(-25% -5% -25% 0)}}
   @media (max-width:1080px){
     .header-inner{padding:0 24px}
     .main-nav{gap:20px;font-size:14px}
