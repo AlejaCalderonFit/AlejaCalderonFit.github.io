@@ -46,9 +46,13 @@
   .drawer.open{transform:translateX(0);visibility:visible;transition:transform .35s cubic-bezier(.32,.72,.24,1)}
   .drawer-close{align-self:flex-end;background:none;border:none;cursor:pointer;font-size:32px;line-height:1;color:var(--tinta);width:40px;height:40px;margin-bottom:14px}
   .drawer>a{display:block;padding:15px 2px;font-size:18px;border-bottom:1px solid var(--linea)}
-  .drawer-socials{display:flex;gap:24px;align-items:center;margin-top:auto;padding-top:22px}
+  .drawer-socials{display:flex;gap:24px;align-items:center;margin-top:24px}
   .drawer-socials a{display:inline-flex;padding:0;border-bottom:none;color:var(--gris)}
   .drawer-socials svg{width:24px;height:24px;fill:currentColor}
+  /* Firma al fondo del panel: se escribe medio segundo después de abrir */
+  .drawer-signature{margin-top:auto;padding:0 2px 6px;font-family:"Comforter Brush",cursive;font-size:42px;line-height:1.15;color:#B99B78;white-space:nowrap;clip-path:inset(-25% 100% -25% 0)}
+  .drawer-signature.writing{animation:drawer-signature-write 1.8s cubic-bezier(.45,.05,.35,1) .5s both}
+  @keyframes drawer-signature-write{from{clip-path:inset(-25% 100% -25% 0)}to{clip-path:inset(-25% -5% -25% 0)}}
   @media (max-width:1080px){
     .header-inner{padding:0 24px}
     .main-nav{gap:20px;font-size:14px}
@@ -111,7 +115,15 @@
   .footer-inner{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
   .footer-nav{display:flex;gap:26px;font-size:15px;color:var(--gris);flex-wrap:wrap;justify-content:center}
   .footer-nav a:hover{color:var(--salvia-oscuro)}
+  .footer-legal{display:flex;gap:20px;font-size:13px;color:var(--gris);flex-wrap:wrap;justify-content:center}
+  .footer-legal a:hover{color:var(--salvia-oscuro)}
   .footer-small{font-size:13px;color:var(--gris)}
+  /* Nombre del footer con el mismo estilo firma del header */
+  .footer-wordmark{font-family:"Comforter Brush",cursive;font-size:44px;font-weight:400;line-height:.95;color:#B99B78;white-space:nowrap;padding:4px 12px 8px;transition:color .3s ease,transform .3s ease}
+  .footer-wordmark::after{bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#A67F52,transparent)}
+  .footer-wordmark:hover{color:#A67F52;transform:scale(1.03)}
+  .footer-wordmark:focus-visible{outline:2px solid #A67F52;outline-offset:2px;border-radius:6px;color:#A67F52}
+  .footer-wordmark:focus-visible::after{width:100%;left:0}
 
   @media (max-width:820px){
     .main-nav{display:none}
@@ -130,6 +142,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;scroll-behavior:auto!important}
+      .drawer-signature,.drawer-signature.writing{clip-path:none;animation:none}
   }
 
   /* Subpáginas */

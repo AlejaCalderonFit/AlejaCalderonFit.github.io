@@ -2,6 +2,7 @@ var burger = document.getElementById('burger');
 var drawer = document.getElementById('drawer');
 var backdrop = document.getElementById('drawer-backdrop');
 var closeButton = document.getElementById('drawer-close');
+var signature = drawer.querySelector('.drawer-signature');
 
 function setMenu(open) {
   drawer.classList.toggle('open', open);
@@ -14,7 +15,15 @@ function setMenu(open) {
       backdrop.classList.add('show');
     });
     closeButton.focus();
+    if (signature) {
+      signature.classList.remove('writing');
+      void signature.offsetWidth;
+      signature.classList.add('writing');
+    }
   } else {
+    if (signature) {
+      signature.classList.remove('writing');
+    }
     backdrop.classList.remove('show');
     window.setTimeout(function () {
       if (!drawer.classList.contains('open')) {
