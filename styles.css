@@ -68,11 +68,12 @@
   /* Hero */
   /* Hero a ancho completo con la foto de Aleja de fondo y el texto por delante */
   /* Velo solo tras el texto de la izquierda: se desvanece antes del rostro, a la derecha */
-  .hero{padding:0;min-height:clamp(520px,72vh,640px);display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(251,250,247,.95) 0%,rgba(251,250,247,.87) 30%,rgba(251,250,247,.42) 48%,rgba(251,250,247,.08) 62%,rgba(251,250,247,0) 72%),url("assets/images/hero-aleja.svg");background-size:cover;background-position:center,68% 30%;background-repeat:no-repeat}
+  .hero{padding:0;min-height:clamp(520px,72vh,640px);display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(251,250,247,.95) 0%,rgba(251,250,247,.88) 28%,rgba(251,250,247,.4) 44%,rgba(251,250,247,.06) 56%,rgba(251,250,247,0) 66%),url("assets/images/hero-aleja.svg");background-size:cover,118% auto;background-position:center,0% 18%;background-repeat:no-repeat}
   .hero-inner{width:100%}
-  .hero-content{max-width:620px;padding:64px 0}
+  /* Bloque de texto estrecho a la izquierda: ninguna palabra invade el rostro */
+  .hero-content{max-width:min(520px,44vw);padding:64px 0}
   .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.2vw,58px);line-height:1.12;font-weight:600;margin-bottom:10px}
-  .hero-tagline{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.4vw,38px);line-height:1.25;font-weight:600;max-width:18em;margin-bottom:22px}
+  .hero-tagline{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.4vw,38px);line-height:1.25;font-weight:600;max-width:13.5em;margin-bottom:22px}
   .hero-tagline em{font-style:italic;color:var(--salvia-oscuro)}
   .hero .lead{font-size:16px;color:#555149;max-width:32em;margin-bottom:32px}
   .hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -141,7 +142,7 @@
     .site-header.scrolled .header-inner{height:58px}
     .site-header.scrolled .wordmark{font-size:29px}
     /* Móvil: rostro libre y nítido arriba; texto abajo con velo desde abajo que se desvanece antes de la cara */
-    .hero{min-height:clamp(640px,86svh,740px);align-items:flex-end;background-image:linear-gradient(0deg,rgba(251,250,247,.97) 0%,rgba(251,250,247,.93) 32%,rgba(251,250,247,.55) 50%,rgba(251,250,247,0) 66%),url("assets/images/hero-aleja.svg");background-position:center,78% 0%}
+    .hero{min-height:clamp(640px,86svh,740px);align-items:flex-end;background-image:linear-gradient(0deg,rgba(251,250,247,.97) 0%,rgba(251,250,247,.93) 32%,rgba(251,250,247,.55) 50%,rgba(251,250,247,0) 66%),url("assets/images/hero-aleja.svg");background-size:cover;background-position:center,78% 0%}
     .hero-content{max-width:520px;padding:0 0 48px}
     .hero h1{font-size:clamp(32px,9vw,38px);margin-bottom:8px}
     .hero-tagline{font-size:clamp(23px,6.4vw,28px);margin-bottom:16px}
