@@ -67,13 +67,16 @@
 
   /* Hero */
   /* Hero a ancho completo con la foto de Aleja de fondo y el texto por delante */
-  .hero{padding:0;min-height:clamp(520px,72vh,640px);display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(251,250,247,.94) 0%,rgba(251,250,247,.82) 36%,rgba(251,250,247,.28) 64%,rgba(251,250,247,0) 82%),url("assets/images/hero-aleja.svg");background-size:cover;background-position:center,68% 30%;background-repeat:no-repeat}
+  /* Velo solo tras el texto de la izquierda: se desvanece antes del rostro, a la derecha */
+  /* Altura, tamaño y posición de la foto: los originales del PR #5, sin tocar */
+  .hero{padding:0;min-height:clamp(520px,72vh,640px);display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(251,250,247,.95) 0%,rgba(251,250,247,.88) 28%,rgba(251,250,247,.4) 44%,rgba(251,250,247,.06) 56%,rgba(251,250,247,0) 66%),url("assets/images/hero-aleja.svg");background-size:cover;background-position:center,68% 30%;background-repeat:no-repeat}
   .hero-inner{width:100%}
-  .hero-content{max-width:620px;padding:64px 0}
-  .hero .kicker{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--salvia);font-weight:600;margin-bottom:18px}
-  .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.2vw,58px);line-height:1.12;font-weight:600;margin-bottom:20px}
-  .hero h1 em{font-style:italic;color:var(--salvia-oscuro)}
-  .hero .lead{font-size:18px;color:var(--gris);max-width:34em;margin-bottom:32px}
+  /* Bloque de texto estrecho a la izquierda: ninguna palabra invade el rostro */
+  .hero-content{max-width:min(520px,44vw);padding:64px 0}
+  .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.2vw,58px);line-height:1.12;font-weight:600;margin-bottom:10px}
+  .hero-tagline{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3.4vw,38px);line-height:1.25;font-weight:600;max-width:13.5em;margin-bottom:22px}
+  .hero-tagline em{font-style:italic;color:var(--salvia-oscuro)}
+  .hero .lead{font-size:16px;color:#555149;max-width:32em;margin-bottom:32px}
   .hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
   .btn{display:inline-block;background:var(--salvia-oscuro);color:#fff;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:600;transition:background .2s,transform .15s}
   .btn:hover{background:var(--salvia)}
@@ -139,8 +142,13 @@
     .site-header .wordmark{font-size:36px}
     .site-header.scrolled .header-inner{height:58px}
     .site-header.scrolled .wordmark{font-size:29px}
-    .hero{min-height:clamp(460px,78svh,540px);align-items:flex-start;background-image:linear-gradient(180deg,rgba(251,250,247,.94) 0%,rgba(251,250,247,.78) 42%,rgba(251,250,247,.12) 78%),url("assets/images/hero-aleja.svg");background-position:center,76% 30%}
-    .hero-content{max-width:520px;padding:40px 0}
+    /* Móvil: altura y posición de la foto originales del PR #5; solo se mueve el texto, compacto abajo */
+    .hero{min-height:clamp(460px,78svh,540px);align-items:flex-end;background-image:linear-gradient(0deg,rgba(251,250,247,.96) 0%,rgba(251,250,247,.9) 30%,rgba(251,250,247,.35) 46%,rgba(251,250,247,0) 58%),url("assets/images/hero-aleja.svg");background-position:center,76% 30%}
+    .hero-content{max-width:520px;padding:0 0 28px}
+    .hero h1{font-size:clamp(28px,7.6vw,32px);margin-bottom:6px}
+    .hero-tagline{font-size:clamp(20px,5.6vw,23px);margin-bottom:12px}
+    .hero .lead{font-size:14px;line-height:1.45;margin-bottom:18px}
+    .hero .btn{padding:10px 22px;font-size:14.5px}
     section{padding:52px 0}
     .pilares{grid-template-columns:1fr}
     .instagram,.sobre{grid-template-columns:1fr;gap:36px}
