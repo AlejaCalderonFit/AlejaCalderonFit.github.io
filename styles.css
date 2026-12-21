@@ -18,7 +18,7 @@
 
   /* Header: redes izquierda / nombre centro / enlaces derecha */
   .site-header{position:sticky;top:0;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea);z-index:50}
-  .header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;width:100%;padding:0 32px}
+  .header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:84px;width:100%;padding:0 32px}
   .social-icons{display:flex;gap:18px;align-items:center;justify-self:start}
   .social-icons a{color:var(--gris);display:inline-flex;transition:color .2s}
   .social-icons a:hover{color:var(--salvia-oscuro)}
@@ -27,22 +27,33 @@
   .wordmark span{color:var(--arcilla)}
   .wordmark::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:var(--arcilla);transition:width .3s ease,left .3s ease}
   .wordmark:hover::after{width:100%;left:0}
+  /* Wordmark del header: firma en Comforter Brush (fuente exacta de Canva) */
+  .site-header .wordmark{font-family:"Comforter Brush",cursive;font-size:44px;font-weight:400;line-height:.95;color:#B99B78;white-space:nowrap;padding:4px 12px 8px;transition:color .3s ease,transform .3s ease}
+  .site-header .wordmark::after{bottom:2px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#A67F52,transparent)}
+  .site-header .wordmark:hover{color:#A67F52;transform:scale(1.03)}
+  .site-header .wordmark:focus-visible{outline:2px solid #A67F52;outline-offset:2px;border-radius:6px;color:#A67F52}
+  .site-header .wordmark:focus-visible::after{width:100%;left:0}
   .main-nav{display:flex;gap:28px;justify-content:flex-end;justify-self:end;font-size:15px}
   .main-nav a{color:var(--tinta);padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
   .main-nav a:hover{color:var(--salvia-oscuro);border-bottom-color:var(--salvia)}
-  .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;justify-self:start}
+  .header-spacer{display:none}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;justify-self:start;width:40px;height:40px}
   .burger span{display:block;width:24px;height:2px;background:var(--tinta);margin:5px 0;transition:.25s}
-  .drawer{display:none;border-top:1px solid var(--linea);background:var(--fondo);padding:12px 24px 20px}
-  .drawer a{display:block;padding:12px 0;font-size:17px;border-bottom:1px solid var(--linea)}
-  .drawer a:last-child{border-bottom:none}
-  .drawer.open{display:block}
-  .drawer-socials{display:flex;gap:22px;align-items:center;padding-top:18px}
+  body.menu-open{overflow:hidden}
+  .drawer-backdrop{position:fixed;inset:0;background:rgba(35,33,29,.38);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .35s ease;z-index:60}
+  .drawer-backdrop.show{opacity:1}
+  .drawer{position:fixed;top:0;left:0;height:100dvh;width:min(72vw,340px);background:var(--fondo);box-shadow:12px 0 32px rgba(35,33,29,.16);padding:18px 26px 28px;display:flex;flex-direction:column;transform:translateX(-105%);visibility:hidden;transition:transform .35s cubic-bezier(.32,.72,.24,1),visibility 0s linear .35s;z-index:70}
+  .drawer.open{transform:translateX(0);visibility:visible;transition:transform .35s cubic-bezier(.32,.72,.24,1)}
+  .drawer-close{align-self:flex-end;background:none;border:none;cursor:pointer;font-size:32px;line-height:1;color:var(--tinta);width:40px;height:40px;margin-bottom:14px}
+  .drawer>a{display:block;padding:15px 2px;font-size:18px;border-bottom:1px solid var(--linea)}
+  .drawer-socials{display:flex;gap:24px;align-items:center;margin-top:auto;padding-top:22px}
   .drawer-socials a{display:inline-flex;padding:0;border-bottom:none;color:var(--gris)}
-  .drawer-socials svg{width:22px;height:22px;fill:currentColor}
+  .drawer-socials svg{width:24px;height:24px;fill:currentColor}
   @media (max-width:1080px){
     .header-inner{padding:0 24px}
     .main-nav{gap:20px;font-size:14px}
     .social-icons{gap:15px}
+    .site-header .wordmark{font-size:38px}
   }
 
   /* Hero */
@@ -106,8 +117,9 @@
     .main-nav{display:none}
     .social-icons{display:none}
     .burger{display:block}
-    .header-inner{grid-template-columns:auto 1fr auto;padding:0 20px}
-    .wordmark{font-size:21px}
+    .header-inner{grid-template-columns:40px 1fr 40px;padding:0 16px;height:76px}
+    .header-spacer{display:block;width:40px;height:40px}
+    .site-header .wordmark{font-size:36px}
     .hero{grid-template-columns:1fr;gap:40px;padding:48px 0 56px}
     .hero-photo{aspect-ratio:4/3;order:-1}
     .hero-photo .inicial{font-size:72px}
