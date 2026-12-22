@@ -163,5 +163,32 @@
 </footer>
 
 <script src="script.js"></script>
+<script>
+(() => {
+  const marquee = document.querySelector('.reel-carousel');
+  if (!marquee) return;
+  let pos = 0, speed = 0.74, touching = false, resumeTimer;
+  marquee.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = marquee.getBoundingClientRect();
+    const rel = (e.clientX - r.left) / r.width - 0.5;
+    speed = Math.abs(rel) < 0.08 ? 0 : rel * 6;
+  });
+  marquee.addEventListener('pointerleave', () => speed = 0.74);
+  marquee.addEventListener('touchstart', () => { touching = true; clearTimeout(resumeTimer); }, { passive: true });
+  marquee.addEventListener('touchend', () => { resumeTimer = setTimeout(() => { touching = false; pos = marquee.scrollLeft; }, 2500); }, { passive: true });
+  const step = () => {
+    if (!touching && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pos += speed;
+      const half = marquee.scrollWidth / 2;
+      if (pos >= half) pos -= half;
+      if (pos < 0) pos += half;
+      marquee.scrollLeft = pos;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+})();
+</script>
 </body>
 </html>
