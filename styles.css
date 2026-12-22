@@ -13,7 +13,7 @@
   html{scroll-behavior:smooth}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.55;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .wrap{width:calc(100% - 80px);margin:0 auto;padding:0 24px}
 
 
   /* Header: redes izquierda / nombre centro / enlaces derecha */
@@ -58,7 +58,7 @@
   .drawer-signature.writing{animation:drawer-signature-write 3s cubic-bezier(.42,0,.58,1) .5s both}
   /* Ritmo de firma a mano: trazo fluido y continuo, sin pausa entre «Aleja» y «Calderón» */
   @keyframes drawer-signature-write{0%{clip-path:inset(-25% 100% -25% 0)}100%{clip-path:inset(-25% -5% -25% 0)}}
-  @media (max-width:1080px){
+  @media (width:calc(100% - 80px)){
     .header-inner{padding:0 24px}
     .main-nav{gap:20px;font-size:14px}
     .social-icons{gap:15px}
