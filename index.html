@@ -181,7 +181,8 @@
   });
   marquee.addEventListener('pointerleave', () => speed = 0.74);
   marquee.addEventListener('touchstart', () => { touching = true; clearTimeout(resumeTimer); }, { passive: true });
-  marquee.addEventListener('touchend', () => { resumeTimer = setTimeout(() => { touching = false; pos = marquee.scrollLeft; }, 2500); }, { passive: true });
+  marquee.addEventListener('scroll',()=>{const h=marquee.scrollWidth/2;if(marquee.scrollLeft>=h)marquee.scrollLeft-=h;if(marquee.scrollLeft<=0)marquee.scrollLeft+=h;},{passive:true});
+  marquee.addEventListener('touchend', () => { resumeTimer = setTimeout(() => { touching = false; pos = marquee.scrollLeft % (marquee.scrollWidth/2); }, 2500); }, { passive: true });
   const step = () => {
     if (!touching && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       pos += speed;
