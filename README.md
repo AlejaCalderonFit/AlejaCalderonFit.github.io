@@ -8,4 +8,4 @@ Página oficial de Aleja Calderón — fitness, bienestar y estilo de vida en es
 
 Sitio estático en HTML, CSS y JavaScript, publicado con GitHub Pages.
 
-Última revisión: 25 de diciembre de 2026.
+Coautora: Aleja Calderon.
